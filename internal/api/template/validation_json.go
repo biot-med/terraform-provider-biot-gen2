@@ -62,9 +62,23 @@ func (v *Validation) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// stringValueTypes are the attribute types whose values BioT accepts only as strings (STRING_VALUE_CHECKER in the
+// backend's TypeEnum, plus SINGLE_SELECT, whose value is the selected value's name). Their defaultValue is sent as is:
+// parsing it would turn a default like "999999" into a number, which BioT rejects with ATTRIBUTE_VALUE_TYPE_MISMATCH.
+var stringValueTypes = map[string]bool{
+	"LABEL":         true,
+	"PARAGRAPH":     true,
+	"PHONE":         true,
+	"EMAIL":         true,
+	"TIMEZONE":      true,
+	"LOCALE":        true,
+	"LINK":          true,
+	"SINGLE_SELECT": true,
+}
+
 // MarshalJSON implements custom JSON marshaling for Validation
 // to send defaultValue as the actual JSON value (not a JSON string)
-// by parsing the stored string representation
+// by parsing the stored string representation - except for string attribute types, whose defaultValue is sent as is
 func (v Validation) MarshalJSON() ([]byte, error) {
 	// Define a temporary struct with interface{} for defaultValue
 	type validationAlias struct {
@@ -87,7 +101,9 @@ func (v Validation) MarshalJSON() ([]byte, error) {
 	}
 
 	// Parse the stored string to get the actual value
-	if v.DefaultValue != nil && *v.DefaultValue != "" {
+	if v.DefaultValue != nil && *v.DefaultValue != "" && stringValueTypes[v.AttributeType] {
+		alias.DefaultValue = *v.DefaultValue
+	} else if v.DefaultValue != nil && *v.DefaultValue != "" {
 		// First, try to parse as JSON (for objects and arrays)
 		var defaultValue interface{}
 		if err := json.Unmarshal([]byte(*v.DefaultValue), &defaultValue); err == nil {

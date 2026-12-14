@@ -60,7 +60,7 @@ func mapBaseAttribute(ctx context.Context, attr BaseTerraformAttribute) template
 		Phi:                    attr.Phi.ValueBool(),
 		ReferenceConfiguration: mapReferenceConfiguration(attr.ReferenceConfiguration),
 		LinkConfiguration:      mapLinkConfiguration(attr.LinkConfiguration),
-		Validation:             mapValidation(attr.Validation),
+		Validation:             mapValidation(attr.Validation, attr.Type.ValueString()),
 		NumericMetaData:        mapNumericMetaData(attr.NumericMetaData),
 		UiConfiguration:        mapUiConfiguration(attr.UiConfiguration),
 		Type:                   attr.Type.ValueString(),
@@ -154,14 +154,15 @@ func mapLinkConfiguration(lc *TerraformLinkConfiguration) *templateapi.LinkConfi
 	}
 }
 
-func mapValidation(v *TerraformValidation) *templateapi.Validation {
+func mapValidation(v *TerraformValidation, attributeType string) *templateapi.Validation {
 	if v == nil {
 		return nil
 	}
 
 	validation := &templateapi.Validation{
-		Mandatory: utils.BoolOrNilPtr(v.Mandatory),
-		Unique:    utils.BoolOrNilPtr(v.Unique),
+		Mandatory:     utils.BoolOrNilPtr(v.Mandatory),
+		Unique:        utils.BoolOrNilPtr(v.Unique),
+		AttributeType: attributeType,
 	}
 
 	if !v.DefaultValue.IsNull() && !v.DefaultValue.IsUnknown() {
