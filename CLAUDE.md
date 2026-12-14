@@ -41,7 +41,7 @@ One package per BioT domain, over shared plumbing. Resources receive `*api.APICl
   - `APIError.Details` is raw JSON because its shape differs per service; decode it with `apiError.DecodeDetails(&domainpkg.ErrorDetails{})`.
 - `auth/` — service login and token management, with disk-based caching and `sync.RWMutex` for concurrency. Implements `transport.TokenSource`.
 - `template/` — settings-service template client and models
-  - `validation_json.go` — custom `UnmarshalJSON`/`MarshalJSON` for `Validation`, needed to handle `defaultValue` as any JSON type. **When adding a new field to the `Validation` struct, you must also add it to both `validationAlias` structs inside this file**, otherwise the field will silently unmarshal as nil.
+  - `validation_json.go` — custom `UnmarshalJSON`/`MarshalJSON` for `Validation`, needed to handle `defaultValue` as any JSON type. **When adding a new field to the `Validation` struct, you must also add it to both `validationAlias` structs inside this file**, otherwise the field will silently unmarshal as nil. `defaultValue` is sent as a string for string attribute types (`stringValueTypes`, e.g. LABEL) and parsed as JSON or a number otherwise; the mapper sets `Validation.AttributeType`, which is never sent, for this.
 - `abac/` — access-control client and models. Import it as `abacapi`, since `internal/resources/abac` is also named `abac`.
 - `version_validator.go` — enforces minimum compatible server version at provider init
 

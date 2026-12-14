@@ -158,6 +158,9 @@ type Validation struct {
 	Regex             *string  `json:"regex"`
 	Unique            *bool    `json:"unique,omitempty"`
 	AllowedExtensions []string `json:"allowedExtensions,omitempty"`
+	// AttributeType is the type of the attribute that holds this validation (e.g. LABEL). It is never sent - MarshalJSON
+	// uses it to send defaultValue as a string for string types, so a default like "999999" is not sent as a number.
+	AttributeType string `json:"-"`
 }
 
 // ErrorDetails is the settings-service shape of transport.APIError.Details. Recover it with

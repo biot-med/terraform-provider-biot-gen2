@@ -1,3 +1,8 @@
+## 1.3.2
+
+**Release date**: Dec 14, 2026
+- [SOFT-10044] Fixed creating or updating a template whose string attribute has a digits-only default value (for example `"999999"` on a LABEL or PARAGRAPH attribute). The provider sent it as a number, and BioT rejected it with `ATTRIBUTE_VALUE_TYPE_MISMATCH`. Defaults of LABEL, PARAGRAPH, PHONE, EMAIL, TIMEZONE, LOCALE, LINK and SINGLE_SELECT attributes are now always sent as strings
+
 ## 1.3.1
 
 **Release date**: Nov 26, 2026
