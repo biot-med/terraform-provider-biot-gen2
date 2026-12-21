@@ -1,3 +1,8 @@
+## 1.3.3
+
+**Release date**: Dec 21, 2026
+- [SOFT-10063] Upgraded `golang.org/x/net` to v0.60.0, which fixes its known high-severity vulnerabilities in `http2`
+
 ## 1.3.2
 
 **Release date**: Dec 14, 2026
